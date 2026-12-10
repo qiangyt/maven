@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright (c) 2026 Yiting Qiang
+    SPDX-License-Identifier: MPL-2.0
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.wxcount</groupId>
+        <artifactId>wxcount-parent</artifactId>
+        <version>0.5.2</version>
+    </parent>
+
+    <artifactId>wxcount-common-test</artifactId>
+    <name>wxcount-common-test</name>
+    <description>IT infra image tag single-source utility (ItInfraImages) for wxcount-common consumers (kailash plugin drivers)</description>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>com.wxcount</groupId>
+            <artifactId>wxcount-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>default-test</id>
+                        <configuration>
+                            <excludes>
+                                <exclude>**/ItInfraImagesEnvSetTest.java</exclude>
+                            </excludes>
+
+                            <environmentVariables>
+                                <POSTGRES_IMAGE></POSTGRES_IMAGE>
+                                <ELASTICSEARCH_IMAGE></ELASTICSEARCH_IMAGE>
+                                <REDIS_IMAGE></REDIS_IMAGE>
+                                <MINIO_IMAGE></MINIO_IMAGE>
+                                <MINIO_MC_IMAGE></MINIO_MC_IMAGE>
+                                <MYSQL_IMAGE></MYSQL_IMAGE>
+                                <MYSQL_9_IMAGE></MYSQL_9_IMAGE>
+                                <RABBITMQ_IMAGE></RABBITMQ_IMAGE>
+                                <LITELLM_IMAGE></LITELLM_IMAGE>
+                                <HATCHET_IMAGE></HATCHET_IMAGE>
+                                <GOTENBERG_IMAGE></GOTENBERG_IMAGE>
+                                <OTEL_LGTM_IMAGE></OTEL_LGTM_IMAGE>
+                            </environmentVariables>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>env-set-test</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>test</goal>
+                        </goals>
+                        <configuration>
+                            <includes>
+                                <include>**/ItInfraImagesEnvSetTest.java</include>
+                            </includes>
+                            <environmentVariables>
+                                <POSTGRES_IMAGE>test-postgres-image</POSTGRES_IMAGE>
+                                <ELASTICSEARCH_IMAGE>test-elasticsearch-image</ELASTICSEARCH_IMAGE>
+                                <REDIS_IMAGE>test-redis-image</REDIS_IMAGE>
+                                <MINIO_IMAGE>test-minio-image</MINIO_IMAGE>
+                                <MINIO_MC_IMAGE>test-minio-mc-image</MINIO_MC_IMAGE>
+                                <MYSQL_IMAGE>test-mysql-image</MYSQL_IMAGE>
+                                <MYSQL_9_IMAGE>test-mysql9-image</MYSQL_9_IMAGE>
+                                <RABBITMQ_IMAGE>test-rabbitmq-image</RABBITMQ_IMAGE>
+                                <LITELLM_IMAGE>test-litellm-image</LITELLM_IMAGE>
+                                <HATCHET_IMAGE>test-hatchet-image</HATCHET_IMAGE>
+                                <GOTENBERG_IMAGE>test-gotenberg-image</GOTENBERG_IMAGE>
+                                <OTEL_LGTM_IMAGE>test-otel-lgtm-image</OTEL_LGTM_IMAGE>
+                            </environmentVariables>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
