@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright (c) 2026 Yiting Qiang
+    SPDX-License-Identifier: BUSL-1.1
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.wxcount</groupId>
+    <artifactId>kailash-parent</artifactId>
+    <version>0.10.1</version>
+    <packaging>pom</packaging>
+
+    <name>kailash-parent</name>
+    <description>Kailash TIS - Parent POM</description>
+    <url>https://github.com/qiangyt/kailash</url>
+
+    <licenses>
+        <license>
+            <name>Business Source License 1.1</name>
+            <url>https://spdx.org/licenses/BUSL-1.1.html</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>dev</id>
+            <name>Yiting Qiang</name>
+            <email>qiangyt@wxcount.com</email>
+        </developer>
+    </developers>
+
+    <scm>
+        <url>https://github.com/qiangyt/kailash</url>
+        <connection>scm:git:https://github.com/qiangyt/kailash.git</connection>
+        <developerConnection>scm:git:https://github.com/qiangyt/kailash.git</developerConnection>
+    </scm>
+    <issueManagement>
+        <system>GitHub Issues</system>
+        <url>https://github.com/qiangyt/kailash/issues</url>
+    </issueManagement>
+
+    <properties>
+        <java.version>25</java.version>
+        <spring-boot.version>4.1.0</spring-boot.version>
+
+        <lombok.version>1.18.46</lombok.version>
+
+        <pmd.version>3.28.0</pmd.version>
+        <spotbugs.version>4.9.8.3</spotbugs.version>
+        <spotless.version>2.46.1</spotless.version>
+        <spotbugs-annotations.version>4.9.8</spotbugs-annotations.version>
+        <google-java-format.version>1.28.0</google-java-format.version>
+        <maven-compiler-plugin.version>3.15.0</maven-compiler-plugin.version>
+        <surefire.version>3.5.4</surefire.version>
+
+        <jacoco.version>0.8.15</jacoco.version>
+
+        <surefireArgLine></surefireArgLine>
+        <argLineIT></argLineIT>
+
+        <openapi-generator-maven-plugin.version>7.23.0</openapi-generator-maven-plugin.version>
+        <exec-maven-plugin.version>3.6.3</exec-maven-plugin.version>
+        <maven-assembly-plugin.version>3.8.0</maven-assembly-plugin.version>
+        <maven-dependency-plugin.version>3.11.0</maven-dependency-plugin.version>
+        <maven-antrun-plugin.version>3.2.0</maven-antrun-plugin.version>
+
+        <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
+        <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
+        <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
+        <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
+
+        <flatten-maven-plugin.version>1.7.3</flatten-maven-plugin.version>
+        <license-maven-plugin.version>5.1.2</license-maven-plugin.version>
+
+        <pitest-maven.version>1.30.0</pitest-maven.version>
+        <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
+
+        <ut.forkCount>1</ut.forkCount>
+        <it.forkCount>1</it.forkCount>
+
+        <it.reuseForks>true</it.reuseForks>
+
+        <wxcount.version>0.5.1</wxcount.version>
+
+        <springdoc.version>3.0.3</springdoc.version>
+
+        <opentelemetry-semconv.version>1.41.0</opentelemetry-semconv.version>
+
+        <minio.version>9.0.1</minio.version>
+        <okhttp.version>4.12.0</okhttp.version>
+
+        <jedis.version>5.1.0</jedis.version>
+
+        <nimbus-jose-jwt.version>10.9</nimbus-jose-jwt.version>
+
+        <tink.version>1.16.0</tink.version>
+
+        <rabbitmq-http-client.version>5.7.0</rabbitmq-http-client.version>
+
+        <mcp.version>2.0.1</mcp.version>
+
+        <swagger-annotations-jakarta.version>2.2.47</swagger-annotations-jakarta.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+
+        <kailash.ui.skip>false</kailash.ui.skip>
+
+    </properties>
+
+    <modules>
+        <module>kailash-sdk</module>
+        <module>kailash-agent-core</module>
+        <module>kailash-cdp-relay</module>
+        <module>kailash-test</module>
+        <module>clients</module>
+        <module>plugins</module>
+        <module>kailash-web</module>
+        <module>kailash-app</module>
+        <module>kailash-cdp-relay-app</module>
+        <module>kailash-agent</module>
+        <module>kailash-camellia</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <dependency>
+                <groupId>com.wxcount</groupId>
+                <artifactId>wxcount-common</artifactId>
+                <version>${wxcount.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wxcount</groupId>
+                <artifactId>wxcount-framework</artifactId>
+                <version>${wxcount.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.wxcount</groupId>
+                <artifactId>wxcount-common-test</artifactId>
+                <version>${wxcount.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.wxcount</groupId>
+                <artifactId>wxcount-ijsonrpc</artifactId>
+                <version>${wxcount.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.springdoc</groupId>
+                <artifactId>springdoc-openapi-starter-webmvc-api</artifactId>
+                <version>${springdoc.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.swagger.core.v3</groupId>
+                <artifactId>swagger-annotations-jakarta</artifactId>
+                <version>${swagger-annotations-jakarta.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.rabbitmq</groupId>
+                <artifactId>http-client</artifactId>
+                <version>${rabbitmq-http-client.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.modelcontextprotocol.sdk</groupId>
+                <artifactId>mcp</artifactId>
+                <version>${mcp.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-annotations</artifactId>
+                <version>${spotbugs-annotations.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.opentelemetry.semconv</groupId>
+                <artifactId>opentelemetry-semconv</artifactId>
+                <version>${opentelemetry-semconv.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>io.minio</groupId>
+                <artifactId>minio</artifactId>
+                <version>${minio.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.minio</groupId>
+                <artifactId>minio-admin</artifactId>
+                <version>${minio.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.squareup.okhttp3</groupId>
+                <artifactId>okhttp</artifactId>
+                <version>${okhttp.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>redis.clients</groupId>
+                <artifactId>jedis</artifactId>
+                <version>${jedis.version}</version>
+            </dependency>
+
+            <dependency>
+                <groupId>com.nimbusds</groupId>
+                <artifactId>nimbus-jose-jwt</artifactId>
+                <version>${nimbus-jose-jwt.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.google.crypto.tink</groupId>
+                <artifactId>tink</artifactId>
+                <version>${tink.version}</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>com.google.protobuf</groupId>
+                        <artifactId>protobuf-java</artifactId>
+                    </exclusion>
+                    <exclusion>
+                        <groupId>com.google.code.gson</groupId>
+                        <artifactId>gson</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-compiler-plugin</artifactId>
+                    <version>${maven-compiler-plugin.version}</version>
+                    <configuration>
+                        <release>${java.version}</release>
+                        <encoding>UTF-8</encoding>
+                        <parameters>true</parameters>
+
+                        <annotationProcessorPaths>
+                            <path>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                                <version>${lombok.version}</version>
+                            </path>
+                        </annotationProcessorPaths>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>com.diffplug.spotless</groupId>
+                    <artifactId>spotless-maven-plugin</artifactId>
+                    <version>${spotless.version}</version>
+                    <configuration>
+                        <java>
+                            <googleJavaFormat>
+                                <version>${google-java-format.version}</version>
+                                <style>GOOGLE</style>
+                            </googleJavaFormat>
+                            <removeUnusedImports/>
+                            <importOrder>
+                                <order>,\#</order>
+                            </importOrder>
+
+                            <toggleOffOn>
+                                <off>// spotless:off</off>
+                                <on>// spotless:on</on>
+                            </toggleOffOn>
+                        </java>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-pmd-plugin</artifactId>
+                    <version>${pmd.version}</version>
+                    <configuration>
+                        <targetJdk>25</targetJdk>
+                        <rulesets>
+                            <ruleset>${session.executionRootDirectory}/config/pmd-rules.xml</ruleset>
+                        </rulesets>
+                        <printFailingErrors>true</printFailingErrors>
+                        <failOnViolation>true</failOnViolation>
+                        <failurePriority>5</failurePriority>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>check</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>com.github.spotbugs</groupId>
+                    <artifactId>spotbugs-maven-plugin</artifactId>
+                    <version>${spotbugs.version}</version>
+                    <configuration>
+                        <failOnError>true</failOnError>
+                        <maxAllowedViolations>0</maxAllowedViolations>
+                        <threshold>Low</threshold>
+                        <effort>Max</effort>
+                        <excludeFilterFile>${session.executionRootDirectory}/config/spotbugs-exclude.xml</excludeFilterFile>
+
+                        <jvmArgs>-XX:+UseSerialGC -XX:TieredStopAtLevel=1</jvmArgs>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <goals>
+                                <goal>check</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <version>${surefire.version}</version>
+                    <configuration>
+
+                        <argLine>@{surefireArgLine}</argLine>
+
+                        <forkCount>${ut.forkCount}</forkCount>
+                        <reuseForks>true</reuseForks>
+
+                        <environmentVariables>
+                            <POSTGRES_IMAGE>${POSTGRES_IMAGE}</POSTGRES_IMAGE>
+                            <ELASTICSEARCH_IMAGE>${ELASTICSEARCH_IMAGE}</ELASTICSEARCH_IMAGE>
+                            <REDIS_IMAGE>${REDIS_IMAGE}</REDIS_IMAGE>
+                            <HATCHET_IMAGE>${HATCHET_IMAGE}</HATCHET_IMAGE>
+                            <MINIO_IMAGE>${MINIO_IMAGE}</MINIO_IMAGE>
+                            <MINIO_ROOT_USER>${MINIO_ROOT_USER}</MINIO_ROOT_USER>
+                            <MINIO_ROOT_PASSWORD>${MINIO_ROOT_PASSWORD}</MINIO_ROOT_PASSWORD>
+                            <MYSQL_IMAGE>${MYSQL_IMAGE}</MYSQL_IMAGE>
+                            <MYSQL_ROOT_PASSWORD>${MYSQL_ROOT_PASSWORD}</MYSQL_ROOT_PASSWORD>
+                            <MYSQL_9_IMAGE>${MYSQL_9_IMAGE}</MYSQL_9_IMAGE>
+                            <RABBITMQ_IMAGE>${RABBITMQ_IMAGE}</RABBITMQ_IMAGE>
+                            <RABBITMQ_DEFAULT_USER>${RABBITMQ_DEFAULT_USER}</RABBITMQ_DEFAULT_USER>
+                            <RABBITMQ_DEFAULT_PASSWORD>${RABBITMQ_DEFAULT_PASSWORD}</RABBITMQ_DEFAULT_PASSWORD>
+                        </environmentVariables>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.codehaus.mojo</groupId>
+                    <artifactId>flatten-maven-plugin</artifactId>
+                    <version>${flatten-maven-plugin.version}</version>
+                    <configuration>
+                        <updatePomFile>true</updatePomFile>
+                        <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.version}</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-jar-plugin</artifactId>
+                    <version>3.5.0</version>
+                    <configuration>
+                        <archive>
+                            <manifestEntries>
+                                <Kailash-Sdk-Version>${project.version}</Kailash-Sdk-Version>
+                            </manifestEntries>
+                        </archive>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>com.mycila</groupId>
+                    <artifactId>license-maven-plugin</artifactId>
+                    <version>${license-maven-plugin.version}</version>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-source-plugin</artifactId>
+                    <version>${maven-source-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-javadoc-plugin</artifactId>
+                    <version>${maven-javadoc-plugin.version}</version>
+                    <configuration>
+                        <doclint>reference</doclint>
+                        <quiet>true</quiet>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-gpg-plugin</artifactId>
+                    <version>${maven-gpg-plugin.version}</version>
+                </plugin>
+                <plugin>
+                    <groupId>org.sonatype.central</groupId>
+                    <artifactId>central-publishing-maven-plugin</artifactId>
+                    <version>${central-publishing-maven-plugin.version}</version>
+                    <configuration>
+
+                        <publishingServerId>central</publishingServerId>
+                        <autoPublish>false</autoPublish>
+                        <excludeArtifacts>
+                            <excludeArtifact>kailash-app</excludeArtifact>
+                            <excludeArtifact>kailash-web</excludeArtifact>
+                            <excludeArtifact>kailash-camellia</excludeArtifact>
+                            <excludeArtifact>kailash-cdp-relay-app</excludeArtifact>
+                            <excludeArtifact>kailash-agent-core</excludeArtifact>
+                            <excludeArtifact>kailash-agent</excludeArtifact>
+
+                            <excludeArtifact>kailash-plugin-demo-sdk</excludeArtifact>
+                            <excludeArtifact>kailash-plugin-demo-driver</excludeArtifact>
+
+                            <excludeArtifact>kailash-client-python</excludeArtifact>
+                            <excludeArtifact>kailash-client-typescript</excludeArtifact>
+                            <excludeArtifact>kailash-client-javascript</excludeArtifact>
+                            <excludeArtifact>kailash-client-rust</excludeArtifact>
+                            <excludeArtifact>kailash-client-go</excludeArtifact>
+                        </excludeArtifacts>
+                    </configuration>
+                </plugin>
+
+                <plugin>
+                    <groupId>org.pitest</groupId>
+                    <artifactId>pitest-maven</artifactId>
+                    <version>${pitest-maven.version}</version>
+                    <dependencies>
+
+                        <dependency>
+                            <groupId>org.pitest</groupId>
+                            <artifactId>pitest-junit5-plugin</artifactId>
+                            <version>${pitest-junit5-plugin.version}</version>
+                        </dependency>
+                    </dependencies>
+                    <configuration>
+                        <targetClasses>
+                            <param>com.wxcount.kailash.engine.slot.service.SlotService</param>
+                            <param>com.wxcount.kailash.engine.slot.service.SlotRequestAssembler</param>
+                            <param>com.wxcount.kailash.engine.slot.pool.InstanceService</param>
+                            <param>com.wxcount.kailash.engine.slot.facade.SlotFacade</param>
+                            <param>com.wxcount.kailash.engine.slot.facade.CategoryFacade</param>
+                        </targetClasses>
+
+                        <excludedTestClasses>
+                            <param>*IT</param>
+                            <param>com.wxcount.kailash.engine.EngineContextLoadsTest</param>
+                        </excludedTestClasses>
+                        <timestampedReports>false</timestampedReports>
+
+                        <threads>8</threads>
+                        <outputFormats>
+                            <param>XML</param>
+                            <param>HTML</param>
+                        </outputFormats>
+
+                        <mutationThreshold>93</mutationThreshold>
+                        <verbose>false</verbose>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
+        <plugins>
+
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+
+                    <execution>
+                        <id>prepare-unit-agent</id>
+                        <goals><goal>prepare-agent</goal></goals>
+                        <configuration>
+                            <propertyName>surefireArgLine</propertyName>
+                            <destFile>${project.build.directory}/jacoco-ut.exec</destFile>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>report-unit</id>
+                        <goals><goal>report</goal></goals>
+                        <configuration>
+                            <dataFile>${project.build.directory}/jacoco-ut.exec</dataFile>
+                            <outputDirectory>${project.reporting.outputDirectory}/jacoco-ut</outputDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>prepare-integration-agent</id>
+                        <phase>pre-integration-test</phase>
+                        <goals><goal>prepare-agent</goal></goals>
+                        <configuration>
+                            <propertyName>argLineIT</propertyName>
+                            <destFile>${project.build.directory}/jacoco-it.exec</destFile>
+                            <append>true</append>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>report-integration</id>
+                        <phase>post-integration-test</phase>
+                        <goals><goal>report</goal></goals>
+                        <configuration>
+                            <dataFile>${project.build.directory}/jacoco-it.exec</dataFile>
+                            <outputDirectory>${project.reporting.outputDirectory}/jacoco-it</outputDirectory>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>merge-unit-it</id>
+                        <phase>verify</phase>
+                        <goals><goal>merge</goal></goals>
+                        <configuration>
+                            <fileSets>
+                                <fileSet>
+                                    <directory>${project.build.directory}</directory>
+                                    <includes>
+                                        <include>jacoco-ut.exec</include>
+                                        <include>jacoco-it.exec</include>
+                                    </includes>
+                                </fileSet>
+                            </fileSets>
+                            <destFile>${project.build.directory}/jacoco-merged.exec</destFile>
+                        </configuration>
+                    </execution>
+
+                    <execution>
+                        <id>report-merged</id>
+                        <phase>verify</phase>
+                        <goals><goal>report</goal></goals>
+                        <configuration>
+                            <dataFile>${project.build.directory}/jacoco-merged.exec</dataFile>
+                            <outputDirectory>${project.reporting.outputDirectory}/jacoco-merged</outputDirectory>
+                        </configuration>
+                    </execution>
+
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>process-sources</phase>
+                        <goals>
+                            <goal>apply</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals>
+                            <goal>flatten</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>flatten.clean</id>
+                        <phase>clean</phase>
+                        <goals>
+                            <goal>clean</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>com.mycila</groupId>
+                <artifactId>license-maven-plugin</artifactId>
+                <configuration>
+                    <licenseSets>
+                        <licenseSet>
+                            <header>${maven.multiModuleProjectDirectory}/license-header.txt</header>
+                            <includes>
+                                <include>**/*.java</include>
+                                <include>**/*.xml</include>
+                                <include>**/*.py</include>
+                                <include>**/*.yml</include>
+                                <include>**/*.properties</include>
+                                <include>**/*.ts</include>
+                                <include>**/*.vue</include>
+                                <include>**/*.rs</include>
+                                <include>**/*.go</include>
+                                <include>**/*.sh</include>
+                                <include>**/*.js</include>
+                                <include>**/*.css</include>
+                            </includes>
+                            <excludes>
+                                <exclude>**/target/**</exclude>
+
+                                <exclude>examples/**</exclude>
+
+                                <exclude>**/venv/**</exclude>
+                                <exclude>**/.venv/**</exclude>
+
+                                <exclude>mkdocs.yml</exclude>
+                                <exclude>docs-site/**</exclude>
+                                <exclude>docs-site-dist/**</exclude>
+                                <exclude>docs-site-venv/**</exclude>
+
+                                <exclude>**/tools/**</exclude>
+
+                                <exclude>env.py</exclude>
+                                <exclude>forks/hatchet/env.py</exclude>
+                                <exclude>**/dist/**</exclude>
+                                <exclude>**/build/**</exclude>
+                                <exclude>**/__pycache__/**</exclude>
+
+                                <exclude>**/node_modules/**</exclude>
+                                <exclude>**/pnpm-lock.yaml</exclude>
+                                <exclude>**/src/api/generated/**</exclude>
+
+                                <exclude>kailash_client/generated/**</exclude>
+                                <exclude>tests/**</exclude>
+
+                                <exclude>mixed-topology/runtime/**</exclude>
+
+                                <exclude>**/.m2check/**</exclude>
+
+                                <exclude>clients/kailash-client-*/**</exclude>
+
+                                <exclude>**/.superpowers/**</exclude>
+                            </excludes>
+                        </licenseSet>
+                    </licenseSets>
+                    <mapping>
+                        <vue>XML_STYLE</vue>
+                    </mapping>
+                </configuration>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>check</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-pmd-plugin</artifactId>
+                    </plugin>
+                    <plugin>
+                        <groupId>com.github.spotbugs</groupId>
+                        <artifactId>spotbugs-maven-plugin</artifactId>
+                    </plugin>
+                    <plugin>
+                        <groupId>com.diffplug.spotless</groupId>
+                        <artifactId>spotless-maven-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>check</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.pitest</groupId>
+                        <artifactId>pitest-maven</artifactId>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+        <profile>
+            <id>release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-source-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>attach-sources</id>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>attach-javadocs</id>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <extensions>true</extensions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+
+</project>
