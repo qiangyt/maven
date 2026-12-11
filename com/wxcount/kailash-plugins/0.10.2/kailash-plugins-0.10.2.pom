@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright (c) 2026 Yiting Qiang
+    SPDX-License-Identifier: BUSL-1.1
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.wxcount</groupId>
+        <artifactId>kailash-parent</artifactId>
+        <version>0.10.2</version>
+    </parent>
+
+    <artifactId>kailash-plugins</artifactId>
+    <packaging>pom</packaging>
+    <name>kailash-plugins</name>
+    <description>Kailash plugins aggregator - first-party resource plugins (one nested entry per category, each with sdk=DTO contract + driver=runtime two submodules); new category = new kailash-plugin-* entry here, zero core diff</description>
+
+    <modules>
+
+        <module>kailash-redis-common</module>
+        <module>kailash-plugin-es</module>
+        <module>kailash-plugin-pg</module>
+        <module>kailash-plugin-redis</module>
+        <module>kailash-plugin-redis-pinned</module>
+        <module>kailash-plugin-redis-ns</module>
+        <module>kailash-plugin-hatchet</module>
+        <module>kailash-plugin-demo</module>
+        <module>kailash-plugin-minio</module>
+        <module>kailash-plugin-mysql</module>
+        <module>kailash-plugin-chrome</module>
+        <module>kailash-plugin-rabbitmq</module>
+    </modules>
+
+</project>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright (c) 2026 Yiting Qiang
+    SPDX-License-Identifier: BUSL-1.1
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.wxcount</groupId>
+        <artifactId>kailash-parent</artifactId>
+        <version>0.10.2</version>
+    </parent>
+
+    <artifactId>kailash-clients</artifactId>
+    <packaging>pom</packaging>
+    <name>kailash-clients</name>
+    <description>Kailash language clients aggregator - six generated clients (java/python/typescript/javascript/rust/go), each fully generated into git plus a hand-written wrapper facade; MIT-licensed (exempt from the repo-wide BUSL switch)</description>
+
+    <modules>
+        <module>kailash-client-java</module>
+        <module>kailash-client-python</module>
+        <module>kailash-client-typescript</module>
+        <module>kailash-client-javascript</module>
+        <module>kailash-client-rust</module>
+        <module>kailash-client-go</module>
+    </modules>
+
+</project>

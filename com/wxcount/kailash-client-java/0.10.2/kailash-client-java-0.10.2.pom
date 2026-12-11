@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright (c) 2026 Yiting Qiang
+    SPDX-License-Identifier: MIT
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.wxcount</groupId>
+        <artifactId>kailash-parent</artifactId>
+        <version>0.10.2</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
+
+    <artifactId>kailash-client-java</artifactId>
+    <name>kailash-client-java</name>
+    <description>Kailash generated Java HTTP client - implements com.wxcount.kailash.sdk.api.* and delegates to wxcount-common ApiClient (A-route: spec→codegen)</description>
+
+    <properties>
+
+        <jacoco.skip>true</jacoco.skip>
+    </properties>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>com.wxcount</groupId>
+            <artifactId>kailash-sdk</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.wxcount</groupId>
+            <artifactId>wxcount-common</artifactId>
+            <version>${wxcount.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.github.spotbugs</groupId>
+            <artifactId>spotbugs-annotations</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+
+            <plugin>
+                <groupId>com.mycila</groupId>
+                <artifactId>license-maven-plugin</artifactId>
+                <configuration>
+                    <licenseSets combine.self="override">
+                        <licenseSet>
+                            <header>${maven.multiModuleProjectDirectory}/license-header-mit.txt</header>
+                            <includes>
+                                <include>**/*.java</include>
+                                <include>**/*.xml</include>
+                                <include>**/*.py</include>
+                                <include>**/*.yml</include>
+                                <include>**/*.properties</include>
+                                <include>**/*.ts</include>
+                                <include>**/*.vue</include>
+                                <include>**/*.rs</include>
+                                <include>**/*.go</include>
+                                <include>**/*.sh</include>
+                                <include>**/*.js</include>
+                                <include>**/*.css</include>
+                            </includes>
+                            <excludes>
+                                <exclude>**/target/**</exclude>
+                                <exclude>**/venv/**</exclude>
+                                <exclude>**/.venv/**</exclude>
+                                <exclude>**/dist/**</exclude>
+                                <exclude>**/build/**</exclude>
+                                <exclude>**/__pycache__/**</exclude>
+                                <exclude>**/node_modules/**</exclude>
+                                <exclude>**/pnpm-lock.yaml</exclude>
+                                <exclude>**/src/api/generated/**</exclude>
+                                <exclude>kailash_client/generated/**</exclude>
+                                <exclude>tests/**</exclude>
+                            </excludes>
+                        </licenseSet>
+                    </licenseSets>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.openapitools</groupId>
+                <artifactId>openapi-generator-maven-plugin</artifactId>
+                <version>${openapi-generator-maven-plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>generate-kailash-client</id>
+
+                        <phase>none</phase>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <configuration>
+                            <inputSpec>${project.basedir}/../../kailash-app/target/openapi/kailash-api.yaml</inputSpec>
+                            <generatorName>java</generatorName>
+
+                            <library>okhttp-gson</library>
+                            <output>${project.build.directory}/generated-sources</output>
+                            <apiPackage>com.wxcount.kailash.client.api</apiPackage>
+                            <modelPackage>com.wxcount.kailash.client.model</modelPackage>
+                            <invokerPackage>com.wxcount.kailash.client.invoker</invokerPackage>
+                            <generateModels>false</generateModels>
+                            <generateSupportingFiles>false</generateSupportingFiles>
+                            <generateApiTests>false</generateApiTests>
+                            <generateModelTests>false</generateModelTests>
+                            <skipDefaultInterface>true</skipDefaultInterface>
+
+                            <templateDirectory>src/main/resources/templates</templateDirectory>
+                            <configOptions>
+                                <sourceFolder>src/main/java</sourceFolder>
+                                <dateLibrary>java8</dateLibrary>
+                                <useTags>true</useTags>
+                                <hideGenerationTimestamp>true</hideGenerationTimestamp>
+                            </configOptions>
+
+                            <typeMappings>
+                                <typeMapping>integer+int32=int</typeMapping>
+                                <typeMapping>int=int</typeMapping>
+                                <typeMapping>AcquireRequest=com.wxcount.kailash.sdk.dto.AcquireRequest</typeMapping>
+                                <typeMapping>Slot=com.wxcount.kailash.sdk.dto.Slot</typeMapping>
+                                <typeMapping>Snapshot=com.wxcount.kailash.sdk.dto.Snapshot</typeMapping>
+                                <typeMapping>HealthProbe=com.wxcount.kailash.sdk.dto.ProbeResult.HealthProbe</typeMapping>
+                                <typeMapping>LogsProbe=com.wxcount.kailash.sdk.dto.ProbeResult.LogsProbe</typeMapping>
+                                <typeMapping>StatsProbe=com.wxcount.kailash.sdk.dto.ProbeResult.StatsProbe</typeMapping>
+                                <typeMapping>SlotSpec=com.wxcount.kailash.sdk.dto.SlotSpec</typeMapping>
+
+                                <typeMapping>ProvisionRequest=com.wxcount.kailash.sdk.dto.ProvisionRequest</typeMapping>
+                                <typeMapping>SeedSpec=com.wxcount.kailash.sdk.dto.SeedSpec</typeMapping>
+
+                                <typeMapping>SnapshotCreateRequest=com.wxcount.kailash.sdk.dto.SnapshotCreateRequest</typeMapping>
+
+                                <typeMapping>CategoryInfo=com.wxcount.kailash.sdk.dto.CategoryInfo</typeMapping>
+                                <typeMapping>CategoryDetail=com.wxcount.kailash.sdk.dto.CategoryDetail</typeMapping>
+
+                                <typeMapping>InstanceRegistration=com.wxcount.kailash.sdk.dto.InstanceRegistration</typeMapping>
+                                <typeMapping>InstanceDescriptor=com.wxcount.kailash.sdk.dto.InstanceDescriptor</typeMapping>
+
+                                <typeMapping>AuditEventView=com.wxcount.kailash.sdk.dto.audit.AuditEventView</typeMapping>
+                                <typeMapping>AuditEventPage=com.wxcount.kailash.sdk.dto.audit.AuditEventPage</typeMapping>
+                                <typeMapping>AuditStatsResult=com.wxcount.kailash.sdk.dto.audit.AuditStatsResult</typeMapping>
+                                <typeMapping>AuditStatsGroup=com.wxcount.kailash.sdk.dto.audit.AuditStatsGroup</typeMapping>
+                                <typeMapping>AuditStatsBucket=com.wxcount.kailash.sdk.dto.audit.AuditStatsBucket</typeMapping>
+                                <typeMapping>Granularity=com.wxcount.kailash.sdk.dto.audit.Granularity</typeMapping>
+
+                                <typeMapping>OffsetDateTime=java.time.Instant</typeMapping>
+
+                                <typeMapping>LoginRequest=com.wxcount.kailash.sdk.dto.LoginRequest</typeMapping>
+                                <typeMapping>LoginResult=com.wxcount.kailash.sdk.dto.LoginResult</typeMapping>
+                                <typeMapping>UserResponse=com.wxcount.kailash.sdk.dto.UserResponse</typeMapping>
+                                <typeMapping>CreateUserRequest=com.wxcount.kailash.sdk.dto.CreateUserRequest</typeMapping>
+                                <typeMapping>ChangePasswordRequest=com.wxcount.kailash.sdk.dto.ChangePasswordRequest</typeMapping>
+                                <typeMapping>ChangeOwnPasswordRequest=com.wxcount.kailash.sdk.dto.ChangeOwnPasswordRequest</typeMapping>
+                                <typeMapping>UpdateOwnProfileRequest=com.wxcount.kailash.sdk.dto.UpdateOwnProfileRequest</typeMapping>
+                                <typeMapping>PagedModelSlotView=com.wxcount.kailash.sdk.dto.PagedModelSlotView</typeMapping>
+                                <typeMapping>PagedModelSnapshot=com.wxcount.kailash.sdk.dto.PagedModelSnapshot</typeMapping>
+                                <typeMapping>PageMetadata=com.wxcount.kailash.sdk.dto.PageMetadata</typeMapping>
+
+                                <typeMapping>CreateTenantRequest=com.wxcount.kailash.sdk.dto.CreateTenantRequest</typeMapping>
+                                <typeMapping>UpdateTenantRequest=com.wxcount.kailash.sdk.dto.UpdateTenantRequest</typeMapping>
+                                <typeMapping>TenantResponse=com.wxcount.kailash.sdk.dto.TenantResponse</typeMapping>
+
+                                <typeMapping>SlotStatsSample=com.wxcount.kailash.sdk.dto.SlotStatsSample</typeMapping>
+                                <typeMapping>SlotStatsSamplePage=com.wxcount.kailash.sdk.dto.SlotStatsSamplePage</typeMapping>
+                                <typeMapping>SlotStatsHourly=com.wxcount.kailash.sdk.dto.SlotStatsHourly</typeMapping>
+                                <typeMapping>SlotStatsHourlyPage=com.wxcount.kailash.sdk.dto.SlotStatsHourlyPage</typeMapping>
+                                <typeMapping>UsageSummaryView=com.wxcount.kailash.sdk.dto.UsageSummaryView</typeMapping>
+                                <typeMapping>UsageSummaryPage=com.wxcount.kailash.sdk.dto.UsageSummaryPage</typeMapping>
+                                <typeMapping>LatestHour=com.wxcount.kailash.sdk.dto.UsageSummaryView.LatestHour</typeMapping>
+                                <typeMapping>CategoryDataVolume=com.wxcount.kailash.sdk.dto.UsageSummaryView.CategoryDataVolume</typeMapping>
+                            </typeMappings>
+                            <importMappings>
+                                <importMapping>AcquireRequest=com.wxcount.kailash.sdk.dto.AcquireRequest</importMapping>
+                                <importMapping>Slot=com.wxcount.kailash.sdk.dto.Slot</importMapping>
+                                <importMapping>Snapshot=com.wxcount.kailash.sdk.dto.Snapshot</importMapping>
+                                <importMapping>HealthProbe=com.wxcount.kailash.sdk.dto.ProbeResult.HealthProbe</importMapping>
+                                <importMapping>LogsProbe=com.wxcount.kailash.sdk.dto.ProbeResult.LogsProbe</importMapping>
+                                <importMapping>StatsProbe=com.wxcount.kailash.sdk.dto.ProbeResult.StatsProbe</importMapping>
+                                <importMapping>SlotSpec=com.wxcount.kailash.sdk.dto.SlotSpec</importMapping>
+
+                                <importMapping>ProvisionRequest=com.wxcount.kailash.sdk.dto.ProvisionRequest</importMapping>
+                                <importMapping>SeedSpec=com.wxcount.kailash.sdk.dto.SeedSpec</importMapping>
+
+                                <importMapping>SnapshotCreateRequest=com.wxcount.kailash.sdk.dto.SnapshotCreateRequest</importMapping>
+
+                                <importMapping>CategoryInfo=com.wxcount.kailash.sdk.dto.CategoryInfo</importMapping>
+                                <importMapping>CategoryDetail=com.wxcount.kailash.sdk.dto.CategoryDetail</importMapping>
+
+                                <importMapping>InstanceRegistration=com.wxcount.kailash.sdk.dto.InstanceRegistration</importMapping>
+                                <importMapping>InstanceDescriptor=com.wxcount.kailash.sdk.dto.InstanceDescriptor</importMapping>
+
+                                <importMapping>AuditEventView=com.wxcount.kailash.sdk.dto.audit.AuditEventView</importMapping>
+                                <importMapping>AuditEventPage=com.wxcount.kailash.sdk.dto.audit.AuditEventPage</importMapping>
+
+                                <importMapping>OffsetDateTime=java.time.Instant</importMapping>
+
+                                <importMapping>LoginRequest=com.wxcount.kailash.sdk.dto.LoginRequest</importMapping>
+                                <importMapping>LoginResult=com.wxcount.kailash.sdk.dto.LoginResult</importMapping>
+                                <importMapping>UserResponse=com.wxcount.kailash.sdk.dto.UserResponse</importMapping>
+                                <importMapping>CreateUserRequest=com.wxcount.kailash.sdk.dto.CreateUserRequest</importMapping>
+                                <importMapping>ChangePasswordRequest=com.wxcount.kailash.sdk.dto.ChangePasswordRequest</importMapping>
+                                <importMapping>ChangeOwnPasswordRequest=com.wxcount.kailash.sdk.dto.ChangeOwnPasswordRequest</importMapping>
+                                <importMapping>UpdateOwnProfileRequest=com.wxcount.kailash.sdk.dto.UpdateOwnProfileRequest</importMapping>
+                                <importMapping>PagedModelSlotView=com.wxcount.kailash.sdk.dto.PagedModelSlotView</importMapping>
+                                <importMapping>PagedModelSnapshot=com.wxcount.kailash.sdk.dto.PagedModelSnapshot</importMapping>
+                                <importMapping>PageMetadata=com.wxcount.kailash.sdk.dto.PageMetadata</importMapping>
+
+                                <importMapping>CreateTenantRequest=com.wxcount.kailash.sdk.dto.CreateTenantRequest</importMapping>
+                                <importMapping>UpdateTenantRequest=com.wxcount.kailash.sdk.dto.UpdateTenantRequest</importMapping>
+                                <importMapping>TenantResponse=com.wxcount.kailash.sdk.dto.TenantResponse</importMapping>
+
+                                <importMapping>SlotStatsSample=com.wxcount.kailash.sdk.dto.SlotStatsSample</importMapping>
+                                <importMapping>SlotStatsSamplePage=com.wxcount.kailash.sdk.dto.SlotStatsSamplePage</importMapping>
+                                <importMapping>SlotStatsHourly=com.wxcount.kailash.sdk.dto.SlotStatsHourly</importMapping>
+                                <importMapping>SlotStatsHourlyPage=com.wxcount.kailash.sdk.dto.SlotStatsHourlyPage</importMapping>
+                                <importMapping>UsageSummaryView=com.wxcount.kailash.sdk.dto.UsageSummaryView</importMapping>
+                                <importMapping>UsageSummaryPage=com.wxcount.kailash.sdk.dto.UsageSummaryPage</importMapping>
+                                <importMapping>LatestHour=com.wxcount.kailash.sdk.dto.UsageSummaryView.LatestHour</importMapping>
+                                <importMapping>CategoryDataVolume=com.wxcount.kailash.sdk.dto.UsageSummaryView.CategoryDataVolume</importMapping>
+                            </importMappings>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

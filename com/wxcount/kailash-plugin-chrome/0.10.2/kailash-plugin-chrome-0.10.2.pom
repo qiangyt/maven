@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright (c) 2026 Yiting Qiang
+    SPDX-License-Identifier: BUSL-1.1
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.wxcount</groupId>
+        <artifactId>kailash-parent</artifactId>
+        <version>0.10.2</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>kailash-plugin-chrome</artifactId>
+    <packaging>pom</packaging>
+    <name>kailash-plugin-chrome</name>
+    <description>chrome plugin aggregator (sdk = DTO contract / driver = Chrome browser-context resource driver runtime) — chrome category (CDP browser context per slot, kailash-side relay endpoint)</description>
+
+    <modules>
+        <module>kailash-plugin-chrome-sdk</module>
+        <module>kailash-plugin-chrome-driver</module>
+    </modules>
+
+</project>

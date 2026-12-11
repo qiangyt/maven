@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright (c) 2026 Yiting Qiang
+    SPDX-License-Identifier: BUSL-1.1
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.wxcount</groupId>
+        <artifactId>kailash-parent</artifactId>
+        <version>0.10.2</version>
+        <relativePath>../../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>kailash-plugin-redis-ns</artifactId>
+    <packaging>pom</packaging>
+    <name>kailash-plugin-redis-ns</name>
+    <description>redis-ns plugin aggregator (sdk=DTO contract / driver=redis-ns resource driver runtime) — redis-ns category (physical key prefix 1|slotId| isolation behind a Camellia proxy, non-slotted)</description>
+
+    <modules>
+        <module>kailash-plugin-redis-ns-sdk</module>
+        <module>kailash-plugin-redis-ns-driver</module>
+    </modules>
+
+</project>
