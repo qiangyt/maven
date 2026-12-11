@@ -3,11 +3,12 @@
   <groupId>com.wxcount.iam</groupId>
   <artifactId>wxcount-iam-sdk</artifactId>
   <versioning>
-    <latest>0.5.2</latest>
-    <release>0.5.2</release>
+    <latest>0.5.3</latest>
+    <release>0.5.3</release>
     <versions>
       <version>0.5.2</version>
+      <version>0.5.3</version>
     </versions>
-    <lastUpdated>20261211041132</lastUpdated>
+    <lastUpdated>20261211072023</lastUpdated>
   </versioning>
 </metadata>
