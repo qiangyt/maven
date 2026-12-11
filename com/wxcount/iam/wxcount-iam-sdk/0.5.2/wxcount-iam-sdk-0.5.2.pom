@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+
+    Copyright (c) 2026 Yiting Qiang
+    SPDX-License-Identifier: MPL-2.0
+
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.wxcount.iam</groupId>
+        <artifactId>wxcount-iam-parent</artifactId>
+        <version>0.5.2</version>
+    </parent>
+
+    <artifactId>wxcount-iam-sdk</artifactId>
+    <name>wxcount-iam-sdk</name>
+    <description>WxCount IAM contract jar (API interfaces + DTO, Spring-free)</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.wxcount</groupId>
+            <artifactId>wxcount-common</artifactId>
+            <version>${wxcount-framework.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+        </dependency>
+    </dependencies>
+
+</project>

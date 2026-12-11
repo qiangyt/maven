@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "product": "wxcount-iam",
+  "source_repo": "qiangyt/wxcount-iam",
+  "release_tag": "v0.5.2",
+  "release_sha": "9fad6c825c07f889af3f9005a1c95a89af8b769b",
+  "central_plugin_version": "0.12.0",
+  "entries": [
+    {
+      "path": "com/wxcount/iam/wxcount-iam-parent/0.5.2/wxcount-iam-parent-0.5.2.pom",
+      "sha256": "c9aed3bb19485957383a661a75b7000287508ddb71a1092334843fee39bb8137"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-parent/0.5.2/wxcount-iam-parent-0.5.2.pom.asc",
+      "sha256": "9d60cbe2264cd9a0ec05fb5b8229e7955f205f9d9b7815517a5dfcc5d53df88a"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-parent/0.5.2/wxcount-iam-parent-0.5.2.pom.md5",
+      "sha256": "3cd58eae37f01346f66840e370504ea95dd31b09f4243bb0f858b6f97c28be81"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-parent/0.5.2/wxcount-iam-parent-0.5.2.pom.sha1",
+      "sha256": "eaed2be49e6021cbc18e5f0ebf7272079353e491b8292cda7bfda6ac5fdf8d7c"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-parent/0.5.2/wxcount-iam-parent-0.5.2.pom.sha256",
+      "sha256": "1be0af993350b406c8bfb431f2448e688f232bd8c6f4416973f024ed72d4b5eb"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-parent/0.5.2/wxcount-iam-parent-0.5.2.pom.sha512",
+      "sha256": "7acfeae1568862863226d132292c4c0fde883be0220a61b52fa386fc54547009"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2-javadoc.jar",
+      "sha256": "cafcc640c906e69eaee86eaac1ba663c46b3c1ebabd1e3fd2cdd1209acc4fdbd"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2-javadoc.jar.asc",
+      "sha256": "e9b3762dd6a89261b5995635d8163aa63776331e9f826378b55a479eb3cee76d"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2-javadoc.jar.md5",
+      "sha256": "2b8d8a4b3ee2f491cffdbb62fcbb219d13a56dbfb2a9c730624ad1a39be3804a"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2-javadoc.jar.sha1",
+      "sha256": "7b4555231e6662159db52e668a212b1b3469f02eaa7827ed3174c2dcc15eacec"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2-javadoc.jar.sha256",
+      "sha256": "3bf1fea4ad1b7212a75ce6c032cc5d0bc1b62f26d9d2a317d081bb9fb7ac9533"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2-javadoc.jar.sha512",
+      "sha256": "c5623831d9065e7934db9258bb2b7341c2dd0eaca8501758bea57f33aef4b50f"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2-sources.jar",
+      "sha256": "6c8f6f5f0a46211488d2836b3d09dd9b71843c22132f673e4cb2728873e84da7"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2-sources.jar.asc",
+      "sha256": "329bd04583e5397db2ebde4d932137e0d628c4389267cf5baac9b934865ac6cd"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2-sources.jar.md5",
+      "sha256": "2e6931178bf20ca2044c917251007691f5a3bb5168fc00c50862b799ef4ec0ea"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2-sources.jar.sha1",
+      "sha256": "c3791e6b92f85d83b8509f26dd6321efb90846749f6e991ed29d73907b4cbe8a"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2-sources.jar.sha256",
+      "sha256": "8668d910325676558686e06a9a9d7200a918a1712d932f61478e95dd0620d5a5"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2-sources.jar.sha512",
+      "sha256": "abd85b81c9a192a7bcfb8fc96ceee68c4c05de2783c82e3503e5ad7f224360a9"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2.jar",
+      "sha256": "8bdf8d5bae033b60bff1360fd205ff6a597acd2309c5a33bba18c9e832a07c71"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2.jar.asc",
+      "sha256": "af89b709e11fbfeac29cdd7a3262fb636bef259564efd469118beb78c2384532"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2.jar.md5",
+      "sha256": "36b195a4d29d2c728074d52d3d147f88d64ffc621bdff7f5de9cf2524a9857c0"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2.jar.sha1",
+      "sha256": "77cd9803ac89b89e63c95ae5e453d3fd98ca717ccbb41e4b3b459066ceae6736"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2.jar.sha256",
+      "sha256": "c66c05538e62cafe27fed59091bf666c6360576cc5605e24c2111632b8e2d8e4"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2.jar.sha512",
+      "sha256": "dd3bc2de1765e2072ce3add5dca05b43e3848331fe1aa5cbb43038d996f9ddcc"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2.pom",
+      "sha256": "4cca6818884fe531f0022857563a903013089006d532676fb677983ceb34aa33"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2.pom.asc",
+      "sha256": "fd969a82741ee0ebbefbe3ac375ccd27b797ec5ccc50f1ec5eaa607f9e52790c"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2.pom.md5",
+      "sha256": "3b00ea89eaed43d45e0a17f7a94127714bc86736c4a96054f15d186a3ec67e18"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2.pom.sha1",
+      "sha256": "86faa50e36fc4fc41ec3a35fa35de9add3d4c6e9a59acdf0d7afb4d307bb8a01"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2.pom.sha256",
+      "sha256": "f4528f70c32ba2f8c645d1b732e5a1f4f90c914b7030bc51a6b326977c47ad40"
+    },
+    {
+      "path": "com/wxcount/iam/wxcount-iam-sdk/0.5.2/wxcount-iam-sdk-0.5.2.pom.sha512",
+      "sha256": "2322db319363700d0908111c4d70bd02674419a5eba48d03068af444c2db6dc4"
+    }
+  ]
+}
